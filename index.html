@@ -63,17 +63,33 @@ main{max-width:1280px;margin:-18px auto 48px;padding:0 20px}.card{background:var
 th{background:#f8fafc;color:#475467;font-size:11px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}td.amount{text-align:right;font-weight:800}.status-btn{border:0;background:transparent;padding:0;cursor:pointer}
 small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.charts-grid,.forecast-grid,.receivable-months{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.donut-layout{grid-template-columns:1fr;justify-items:center;width:100%}.receivable-copy{display:block}.receivable-total{text-align:left;margin-top:14px}}@media(max-width:560px){main{padding:0 12px}.filters{grid-template-columns:1fr}}
 @media print{.forecast-grid{break-inside:avoid}.charts-grid{break-inside:avoid}header{background:#fff;color:#000;border-bottom:2px solid #111}.toolbar,.filters{display:none!important}.status-btn{display:inline!important}body{background:#fff}.card{box-shadow:none}main{margin:0 auto}.table-scroll{overflow:visible}table{min-width:0}}
+.view-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.view-nav a{display:inline-block;padding:10px 15px;border:1px solid #c8d4df;border-radius:9px;color:#004165;background:#fff;font-weight:750;text-decoration:none}
+.view-nav a[aria-current=page]{background:#004165;border-color:#004165;color:#fff}
+.view-nav a:focus-visible{outline:3px solid #772432;outline-offset:3px}
+[hidden]{display:none!important}
+#q2Breakdown{margin-bottom:16px}.view-intro{margin:0 0 14px;padding:16px 20px}.view-intro h2{margin:0 0 5px}
+@media print{.view-nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="eyebrow">First Bahamas Branch • Toastmasters Club 1600</div>
 <h1>SAA Expense Control</h1>
-<p class="sub">A single operating view of SAA spend, event attribution, reimbursements, forward cost planning and every underlying transaction.</p>
+<p class="sub">Regular SAA expenses and the Q2 Social have separate views. Both use the same expense ledger.</p>
 <div class="toolbar"><button onclick="window.print()">Print / Save PDF</button><button onclick="exportCSV()">Export filtered CSV</button><button onclick="refreshData()">Refresh data</button></div>
 </div></header>
 
-<main><p id="syncStatus" role="status" style="padding:12px;background:white;border-radius:10px;font-size:13px">Loading Google Sheets data snapshot…</p>
+<main>
+<nav class="view-nav" aria-label="Dashboard views">
+<a href="#saa-expenses" id="saaTab" aria-current="page">SAA expenses</a>
+<a href="#q2-social" id="q2Tab">Q2 Social</a>
+</nav>
+<section class="card view-intro" id="q2Intro" hidden aria-labelledby="q2Heading">
+<h2 id="q2Heading">Q2 Social · Winter in Paradise</h2>
+<p class="note">Only event purchases recorded in the SAA Master Ledger. Supplier invoices, quotes, refundable deposits and in-kind donations are not counted here unless recorded as expenses in that ledger.</p>
+</section>
+<p id="syncStatus" role="status" style="padding:12px;background:white;border-radius:10px;font-size:13px">Loading Google Sheets data snapshot…</p>
 <section class="kpis">
 <div class="card kpi"><div class="label">Total Recorded Spend</div><div class="value" id="kTotal">—</div><small>All receipts and paid invoices logged</small></div>
 <div class="card kpi"><div class="label">Settled</div><div class="value" id="kSettled">—</div><small id="settledPct">—</small></div>
@@ -81,7 +97,7 @@ small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:rep
 <div class="card kpi"><div class="label">Transactions</div><div class="value" id="kCount">—</div><small>Unique purchases only</small></div>
 </section>
 
-<section class="charts-grid">
+<section class="charts-grid" id="operatingCharts">
   <div class="card chart-card">
     <h2>Where the money went</h2>
     <p class="note">Spend by programme and activity. This is the main operating view.</p>
@@ -107,7 +123,7 @@ small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:rep
   </div>
 </section>
 
-<section class="forecast-grid">
+<section class="forecast-grid" id="operatingForecast">
   <div class="card forecast-card">
     <div class="forecast-pill">NEXT-MONTH OUTLOOK</div>
     <h2 style="margin-top:10px"><span id="forecastMonth">Next month</span> recurring cost forecast</h2>
@@ -149,16 +165,21 @@ small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:rep
   </div>
   <div class="receivable-months" id="receivableMonths"></div></section>
 
-<section class="charts-grid"><div class="card chart-card"><h2>Liquor and wine by activity</h2><p class="note">Identified alcohol costs, excluding mixers and unitemized bar costs.</p><div id="liquorChart" class="chart-list"></div><p id="unitemizedNote" class="note"></p></div><div class="card chart-card"><h2>Q2 Social expenditure</h2><p class="note">Event purchases only; separate from weekly operations.</p><div class="value" id="q2Total">—</div><div id="q2Chart" class="chart-list"></div></div></section><section class="card table-card">
-<div class="table-head"><h2 style="margin:0">Expense ledger</h2><p class="note">Search and filter. Reimbursement status is controlled by the Google Sheet. <strong id="ledgerCount"></strong></p>
-<div class="filters"><input id="q" placeholder="Search vendor or description…" oninput="renderTable()"><select id="month" onchange="renderTable()"><option value="">All months</option></select><select id="project" onchange="renderTable()"><option value="">All activities</option></select><select id="cat" onchange="renderTable()"><option value="">All categories</option></select><select id="status" onchange="renderTable()"><option value="">All statuses</option><option>Settled</option><option>Receivable</option></select></div></div>
+<section class="charts-grid" id="operatingLiquor"><div class="card chart-card"><h2>Liquor and wine by activity</h2><p class="note">Identified alcohol costs, excluding mixers and unitemized bar costs.</p><div id="liquorChart" class="chart-list"></div><p id="unitemizedNote" class="note"></p></div></section>
+<section class="card chart-card" id="q2Breakdown" hidden aria-labelledby="q2SpendHeading"><h2 id="q2SpendHeading">Q2 Social spending by category</h2><p class="note">Recorded event purchases only.</p><div id="q2Chart" class="chart-list"></div></section>
+<section class="card table-card">
+<div class="table-head"><h2 id="ledgerHeading" style="margin:0">SAA expense ledger</h2><p class="note">Search and filter. Reimbursement status is controlled by the Google Sheet. <strong id="ledgerCount"></strong></p>
+<div class="filters"><input id="q" aria-label="Search expenses" placeholder="Search vendor or description…" oninput="renderTable()"><select id="month" aria-label="Reporting month" onchange="renderTable()"><option value="">All months</option></select><select id="project" aria-label="Activity" onchange="renderTable()"><option value="">All activities</option></select><select id="cat" aria-label="Expense category" onchange="renderTable()"><option value="">All categories</option></select><select id="status" aria-label="Reimbursement status" onchange="renderTable()"><option value="">All statuses</option><option>Settled</option><option>Receivable</option></select></div></div>
 <div class="table-scroll"><table><thead><tr><th>Purchase date / reporting month</th><th>Vendor</th><th>Description</th><th>Category</th><th>Project</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead><tbody id="ledger"></tbody><tfoot><tr><td colspan="6" style="text-align:right;font-weight:850">Filtered total</td><td id="ledgerTotal" class="amount" style="font-size:15px">—</td></tr></tfoot></table></div>
 </section>
 </main>
 
 <script>
 
-let data=[];
+let ledger=[], data=[], lastSynced=null, loadError=null;
+let currentView=null;
+const isQ2Row=row=>String(row.project??"").trim().toLowerCase()==="q2 social";
+const getView=()=>location.hash.toLowerCase()==="#q2-social"?"q2":"saa";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
 const money=n=>"B$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -170,14 +191,48 @@ function allocated(rows){return rows.flatMap(x=>x.opmShare>0&&["OPM Meeting","Q1
 function renderBarChart(id,entries,alt=false){const el=$(id);const max=Math.max(0,...entries.map(x=>x[1]));el.innerHTML=entries.length?entries.map(([k,v])=>'<div class="chart-item"><div class="chart-label" title="'+esc(k)+'">'+esc(k)+'</div><div class="chart-track"><div class="chart-fill '+(alt?'alt':'')+'" style="width:'+(max?Math.max(0,v/max*100):0).toFixed(1)+'%"></div></div><div class="money">'+money(v)+'</div></div>').join(""):'<p class="note">No expenses recorded.</p>';}
 function renderKPIs(){const total=sum(data),settled=sum(data.filter(x=>x.status==="Settled")),ar=sum(data.filter(x=>x.status==="Receivable"));$("kTotal").textContent=money(total);$("kSettled").textContent=money(settled);$("kAR").textContent=money(ar);$("kCount").textContent=data.length;$("settledPct").textContent=(total?settled/total*100:0).toFixed(1)+"% of spend settled";$("arTotal").textContent=money(ar);$("receivableMonths").innerHTML=ar?grouped(data.filter(x=>x.status==="Receivable"),"month").map(([m,v])=>'<div class="receivable-month"><div><strong>'+esc(m)+'</strong><small>Outstanding reimbursement</small></div><strong>'+money(v)+'</strong></div>').join(""):'<p class="note">All recorded expenses have been reimbursed.</p>';
 const pct=total?settled/total*100:0;$("statusDonut").style.background="conic-gradient(var(--navy) 0 "+pct+"%, var(--maroon) "+pct+"% 100%)";$("statusPct").innerHTML=pct.toFixed(1)+"%<small>settled</small>";$("statusLegend").innerHTML='<div class="legend-row"><strong>Settled</strong><div class="money">'+money(settled)+'</div></div><div class="legend-row"><strong>Receivable</strong><div class="money">'+money(ar)+'</div></div>';}
-function renderVisualCharts(){const a=allocated(data);renderBarChart("activityChart",grouped(a,"project").sort((x,y)=>y[1]-x[1]));const m=new Map(grouped(data,"month"));renderBarChart("monthChart",monthList().map(k=>[k,m.get(k)]),true);renderBarChart("categoryChart",grouped(data,"category").sort((x,y)=>y[1]-x[1]));renderBarChart("liquorChart",grouped(a,"project","liquor").filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]));$("unitemizedNote").textContent=money(sum(data,"unitemized"))+" in unitemized bar purchases excluded from liquor totals.";const q=a.filter(x=>x.project==="Q2 Social");$("q2Total").textContent=money(sum(q));renderBarChart("q2Chart",grouped(q,"category"));}
+function renderVisualCharts(){const a=allocated(data);renderBarChart("activityChart",grouped(a,"project").sort((x,y)=>y[1]-x[1]));const m=new Map(grouped(data,"month"));renderBarChart("monthChart",monthList().map(k=>[k,m.get(k)]),true);renderBarChart("categoryChart",grouped(data,"category").sort((x,y)=>y[1]-x[1]));renderBarChart("liquorChart",grouped(a,"project","liquor").filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]));$("unitemizedNote").textContent=money(sum(data,"unitemized"))+" in unitemized bar purchases excluded from liquor totals.";renderBarChart("q2Chart",grouped(data,"category").sort((x,y)=>y[1]-x[1]));}
 function renderForecastCharts(){const now=new Date();const current=new Date(now.getFullYear(),now.getMonth(),1);const complete=monthList().filter(m=>monthKey(m)<+current).slice(-2);const r=allocated(data).filter(x=>["Regular Meetings","Meeting","Meeting + Lab","Lab"].includes(x.project)&&complete.includes(x.month));const n=complete.length;const baseline=n?sum(r)/n:0;const next=complete.length?new Date(monthKey(complete[complete.length-1])):current;if(complete.length)next.setMonth(next.getMonth()+1);const name=next.toLocaleDateString("en-US",{month:"long",year:"numeric"});$("forecastMonth").textContent=name;$("forecastValue").textContent=money(baseline);$("forecastBuffer").textContent=money(baseline*1.1);$("forecastMethod").textContent=n?"Average recurring Meeting and Lab expenses across "+complete.join(" and ")+". Special events excluded.":"Insufficient completed months.";renderBarChart("forecastTrendChart",complete.map(m=>[m+" actual",sum(r.filter(x=>x.month===m))]).concat([[name+" forecast",baseline]]),true);renderBarChart("forecastMixChart",grouped(r,"category").map(([k,v])=>[k,n?v/n:0]).sort((a,b)=>b[1]-a[1]));}
 function filtered(){const q=$("q").value.toLowerCase().trim(),m=$("month").value,p=$("project").value,c=$("cat").value,s=$("status").value;const rows=p?allocated(data).filter(x=>x.project===p):data;return rows.filter(x=>(!q||[x.vendor,x.description,x.useCase,x.id].join(" ").toLowerCase().includes(q))&&(!m||x.month===m)&&(!c||x.category===c)&&(!s||x.status===s)).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")||monthKey(a.month)-monthKey(b.month));}
 function renderTable(){const rows=filtered();$("ledgerCount").textContent=rows.length+" records shown.";$("ledgerTotal").textContent=money(sum(rows));$("ledger").innerHTML=rows.map(x=>'<tr><td>'+esc(x.date||"Date unverified")+'<br><small>'+esc(x.month)+'</small></td><td><strong>'+esc(x.vendor)+'</strong><br><small>'+esc(x.id)+'</small></td><td>'+esc(x.description)+'<br><small>'+esc(x.useCase)+'</small></td><td>'+esc(x.category)+'</td><td>'+esc(x.project)+(x.opmShare>0&&!$("project").value?'<br><small>Shared: OPM '+money(x.opmShare)+' / Q1 Social '+money(x.amount-x.opmShare)+'</small>':'')+'</td><td><span class="badge '+(x.status==="Settled"?"settled":"ar")+'">'+esc(x.status)+'</span></td><td class="amount">'+money(x.amount)+'</td></tr>').join("");}
 function setup(){for(const [id,opts,label] of [["month",monthList(),"All months"],["project",[...new Set(allocated(data).map(x=>x.project))].sort(),"All activities"],["cat",[...new Set(data.map(x=>x.category))].sort(),"All categories"]]){const e=$(id),previous=e.value;e.innerHTML='<option value="">'+label+'</option>'+opts.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");if(opts.includes(previous))e.value=previous;}}
-function exportCSV(){const cols=["id","date","month","vendor","description","useCase","project","category","amount","liquor","opmShare","status"];const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';const csv=[cols.join(","),...filtered().map(x=>cols.map(k=>quote(x[k])).join(","))].join("\n");const b=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Club1600_SAA_Expenses.csv";a.click();URL.revokeObjectURL(a.href);}
-function renderAll(){setup();renderKPIs();renderVisualCharts();renderForecastCharts();renderTable();}
-async function refreshData(){const el=$("syncStatus");el.textContent="Loading latest synced data…";try{const r=await fetch("./data/expenses.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const payload=await r.json();const t=payload.transactions;if(!Array.isArray(t)||!t.length||new Set(t.map(x=>x.id)).size!==t.length||t.some(x=>!x.id||!x.month||!x.vendor||!Number.isFinite(x.amount)||!["Settled","Receivable"].includes(x.status)||x.opmShare<0||x.opmShare>x.amount||x.opmShare>x.liquor))throw Error("Invalid ledger data");data=t;renderAll();el.textContent="Source: Google Sheets • Master Ledger • Last synced: "+String(payload.syncedAt||"unknown")+" • "+data.length+" receipts. Edit the source sheet to change records; this page is read-only.";}catch(e){el.textContent="Could not load the Google Sheets snapshot. "+(data.length?"Showing previously loaded data.":"No figures shown.")+" ("+e.message+")";}}
+function exportCSV(){const cols=["id","date","month","vendor","description","useCase","project","category","amount","liquor","opmShare","status"];const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';const csv=[cols.join(","),...filtered().map(x=>cols.map(k=>quote(x[k])).join(","))].join("\n");const b=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=currentView==="q2"?"Club1600_Q2_Social_Expenses.csv":"Club1600_SAA_Expenses.csv";a.click();URL.revokeObjectURL(a.href);}
+function renderAll(){
+  const view=getView(), q2=view==="q2";
+  if(view!==currentView) for(const id of ["q","month","project","cat","status"]) $(id).value="";
+  currentView=view;
+  data=ledger.filter(row=>isQ2Row(row)===q2);
+  for(const id of ["operatingCharts","operatingForecast","operatingLiquor","project"]) $(id).hidden=q2;
+  for(const id of ["q2Intro","q2Breakdown"]) $(id).hidden=!q2;
+  for(const [id,active] of [["q2Tab",q2],["saaTab",!q2]]){
+    if(active) $(id).setAttribute("aria-current","page");
+    else $(id).removeAttribute("aria-current");
+  }
+  $("ledgerHeading").textContent=q2?"Q2 Social expense ledger":"SAA expense ledger";
+  document.title=(q2?"Q2 Social":"SAA Expense Dashboard")+" · Club 1600";
+  setup();
+  if(lastSynced===null&&!ledger.length){renderSync();return;}
+  renderKPIs();renderVisualCharts();if(!q2)renderForecastCharts();renderTable();renderSync();
+}
+function renderSync(){
+  $("syncStatus").textContent=loadError
+    ?"Could not load the Google Sheets snapshot. "+(ledger.length?"Showing previously loaded data.":"No figures shown.")
+    :lastSynced===null?"Loading Google Sheets data snapshot…"
+    :"Google Sheets Master Ledger snapshot · Synced "+lastSynced+" · "+data.length+" receipts in this view. This dashboard is read-only.";
+}
+async function refreshData(){
+  $("syncStatus").textContent="Loading the Google Sheets snapshot…";
+  try{
+    const r=await fetch("./data/expenses.json",{cache:"no-store"});
+    if(!r.ok)throw Error("HTTP "+r.status);
+    const payload=await r.json(),t=payload.transactions;
+    if(!Array.isArray(t)||!t.length||new Set(t.map(x=>x.id)).size!==t.length||t.some(x=>!x.id||!x.month||!x.vendor||!Number.isFinite(x.amount)||!["Settled","Receivable"].includes(x.status)||x.opmShare<0||x.opmShare>x.amount||x.opmShare>x.liquor))throw Error("Invalid ledger data");
+    ledger=t; lastSynced=String(payload.syncedAt||"unknown");loadError=null;
+  }catch(e){loadError=e;}
+  renderAll();
+}
+window.addEventListener("hashchange",renderAll);
+renderAll();
 refreshData();
 
 </script>
