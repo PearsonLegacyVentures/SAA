@@ -1,6 +1,6 @@
 {
   "source": "Google Sheets / Master Ledger",
-  "syncedAt": "2026-12-01",
+  "syncedAt": "2026-12-12",
   "transactions": [
     {
       "id": "J01",
@@ -1261,6 +1261,21 @@
       "unitemized": 0,
       "opmShare": 0,
       "status": "Settled"
+    },
+    {
+      "id": "DEC12-SUPPLIES",
+      "date": "2026-12-12",
+      "month": "Dec 2026",
+      "vendor": "Store name obscured",
+      "description": "Napkins, clear cups and black straws",
+      "project": "Q2 Social",
+      "useCase": "Table and bar service supplies",
+      "category": "Meeting / Event Supplies",
+      "amount": 67.65,
+      "liquor": 0,
+      "unitemized": 0,
+      "opmShare": 0,
+      "status": "Unverified"
     }
   ]
 }
