@@ -71,6 +71,7 @@ small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:rep
 #q2Breakdown{margin-bottom:16px}.view-intro{margin:0 0 14px;padding:16px 20px}.view-intro h2{margin:0 0 5px}
 @media print{.view-nav{display:none}}
 .badge.unverified{background:#fff3d6;color:#704400}
+.workbook-card{margin:0 0 16px;padding:18px 20px}.workbook-card h2{margin:0 0 5px}.workbook-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.workbook-actions a,.workbook-actions button{background:#fff;border:1px solid #91a6b6;border-radius:8px;color:#004165;padding:9px 12px;text-decoration:none;font:inherit;font-weight:750;cursor:pointer}.workbook-actions a:focus-visible,.workbook-actions button:focus-visible{outline:3px solid #772432;outline-offset:2px}.workbook-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}.workbook-metrics div{background:#f1f6fa;border:1px solid #dce6ed;border-radius:8px;padding:8px 11px}.workbook-metrics strong{display:block;color:#004165;font-size:1.13rem}.workbook-card iframe{width:100%;height:clamp(430px,72vh,920px);border:1px solid #dce6ed;border-radius:8px}@media print{.workbook-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -89,6 +90,21 @@ small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:rep
 <section class="card view-intro" id="q2Intro" hidden aria-labelledby="q2Heading">
 <h2 id="q2Heading">Q2 Social · Winter in Paradise</h2>
 <p class="note">Only event purchases recorded in the SAA Master Ledger. Supplier invoices, quotes, refundable deposits and in-kind donations are not counted here unless recorded as expenses in that ledger.</p>
+</section>
+<section class="card workbook-card" id="q2Workbook" hidden aria-labelledby="workbookHeading">
+<h2 id="workbookHeading">Q2 Social workbook</h2>
+<p class="note" id="workbookState" role="status">Connect the existing Google Sheet to see its live totals and open the full workbook.</p>
+<div class="workbook-metrics" id="workbookMetrics" hidden>
+<div>Total donations<strong id="wbTotal">—</strong></div><div>Alcohol donations<strong id="wbAlcohol">—</strong></div><div>In-kind value<strong id="wbInKind">—</strong></div><div>Cash logged<strong id="wbCash">—</strong></div>
+</div>
+<div class="workbook-actions">
+<button type="button" id="wbConnect">Connect workbook</button>
+<a id="wbOpen" target="_blank" rel="noopener noreferrer" hidden>Open in Google Sheets</a>
+<button type="button" id="wbPreview" aria-controls="wbFrame" aria-expanded="false" hidden>View workbook here</button>
+<button type="button" id="wbRemember" hidden>Remember on this browser</button>
+<button type="button" id="wbForget" hidden>Disconnect</button>
+</div>
+<iframe id="wbFrame" title="Read-only Q2 Social workbook preview" hidden loading="lazy" referrerpolicy="no-referrer"></iframe>
 </section>
 <p id="syncStatus" role="status" style="padding:12px;background:white;border-radius:10px;font-size:13px">Loading Google Sheets data snapshot…</p>
 <section class="kpis">
@@ -180,7 +196,7 @@ small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:rep
 let ledger=[], data=[], lastSynced=null, loadError=null;
 let currentView=null;
 const isQ2Row=row=>String(row.project??"").trim().toLowerCase()==="q2 social";
-const getView=()=>location.hash.toLowerCase()==="#q2-social"?"q2":"saa";
+const getView=()=>location.hash.split("?")[0].toLowerCase()==="#q2-social"?"q2":"saa";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
 const money=n=>"B$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -204,13 +220,14 @@ function renderAll(){
   currentView=view;
   data=ledger.filter(row=>isQ2Row(row)===q2);
   for(const id of ["operatingCharts","operatingForecast","operatingLiquor","project"]) $(id).hidden=q2;
-  for(const id of ["q2Intro","q2Breakdown"]) $(id).hidden=!q2;
+  for(const id of ["q2Intro","q2Breakdown","q2Workbook"]) $(id).hidden=!q2;
   for(const [id,active] of [["q2Tab",q2],["saaTab",!q2]]){
     if(active) $(id).setAttribute("aria-current","page");
     else $(id).removeAttribute("aria-current");
   }
   $("ledgerHeading").textContent=q2?"Q2 Social expense ledger":"SAA expense ledger";
   document.title=(q2?"Q2 Social":"SAA Expense Dashboard")+" · Club 1600";
+  if(q2)wbActivate();else wbClosePreview();
   setup();
   if(lastSynced===null&&!ledger.length){renderSync();return;}
   renderKPIs();renderVisualCharts();if(!q2)renderForecastCharts();renderTable();renderSync();
@@ -232,6 +249,92 @@ async function refreshData(){
   }catch(e){loadError=e;}
   renderAll();
 }
+const wbKey="saa.q2.sheet.v1";
+const wbIdPattern=/^[a-zA-Z0-9_-]{20,120}$/;
+let wbId=null, wbGid="0", wbLoadedKey=null, wbVersion=0;
+const wbValidGid=g=>/^\d{1,12}$/.test(g??"")?g:"0";
+function wbRemembered(){try{return JSON.parse(localStorage.getItem(wbKey)||"null");}catch{return null;}}
+function wbSet(id,gid){
+  if(!wbIdPattern.test(id??""))return false;
+  wbId=id;wbGid=wbValidGid(gid);return true;
+}
+function wbActivate(){
+  const [route,params]=location.hash.split("?");
+  if(route.toLowerCase()!=="#q2-social")return;
+  const fromLink=new URLSearchParams(params);
+  if(fromLink.has("workbook")){
+    if(wbSet(fromLink.get("workbook"),fromLink.get("gid"))) wbLoadedKey=null;
+    history.replaceState(null,"",location.pathname+location.search+"#q2-social");
+  }else if(!wbId){
+    const saved=wbRemembered();if(saved)wbSet(saved.id,saved.gid);
+  }
+  wbRender();
+}
+function wbRender(){
+  for(const id of ["wbOpen","wbPreview","wbRemember","wbForget"]) $(id).hidden=!wbId;
+  $("wbConnect").hidden=!!wbId;
+  if(!wbId){
+    wbLoadedKey=null;wbVersion++;$("workbookState").textContent="Connect the existing Google Sheet to see its live totals and open the full workbook.";
+    $("workbookMetrics").hidden=true;$("wbOpen").removeAttribute("href");wbClosePreview();return;
+  }
+  const root="https://docs.google.com/spreadsheets/d/"+wbId;
+  const key=wbId+":"+wbGid;
+  $("wbOpen").href=root+"/edit#gid="+wbGid;
+  $("wbRemember").hidden=wbRemembered()?.id===wbId&&wbRemembered()?.gid===wbGid;
+  if(key===wbLoadedKey)return;
+  wbLoadedKey=key;wbClosePreview();wbLoad(root);
+}
+async function wbLoad(root){
+  const version=++wbVersion;
+  $("workbookMetrics").hidden=true;
+  $("workbookState").textContent="Loading live totals from Google Sheets…";
+  try{
+    const params=new URLSearchParams({gid:wbGid,range:"A6:L6",headers:"0",tqx:"out:json"});
+    const r=await fetch(root+"/gviz/tq?"+params,{credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"});
+    if(!r.ok)throw Error("Not available");
+    const s=await r.text(), first=s.indexOf("{"), last=s.lastIndexOf("}");
+    if(first<0||last<=first)throw Error("Invalid response");
+    const payload=JSON.parse(s.slice(first,last+1)), cells=payload.table?.rows?.[0]?.c;
+    const fields=[["wbTotal",0],["wbAlcohol",3],["wbInKind",8],["wbCash",11]];
+    if(payload.status!=="ok"||!cells||fields.some(([,n])=>!Number.isFinite(cells[n]?.v)))throw Error("Overview not readable");
+    if(version!==wbVersion)return;
+    for(const [id,n] of fields)$(id).textContent=money(cells[n].v);
+    $("workbookMetrics").hidden=false;
+    $("workbookState").textContent="Live overview from Google Sheets. Donation totals include pledges and are separate from SAA expenses.";
+  }catch{
+    if(version!==wbVersion)return;
+    wbLoadedKey=null;
+    $("workbookState").textContent="Live totals couldn’t load here. Open the original in Google Sheets to see the workbook.";
+  }
+}
+function wbClosePreview(){
+  $("wbFrame").hidden=true;$("wbFrame").removeAttribute("src");
+  $("wbPreview").textContent="View workbook here";$("wbPreview").setAttribute("aria-expanded","false");
+}
+$("wbConnect").addEventListener("click",()=>{
+  const input=window.prompt("Paste the Q2 Social Google Sheets link.");
+  if(!input)return;
+  try{
+    const u=new URL(input.trim()), match=/^\/spreadsheets\/d\/([a-zA-Z0-9_-]+)(?:\/|$)/.exec(u.pathname);
+    if(u.origin!=="https://docs.google.com"||!match||!wbSet(match[1],new URLSearchParams(u.hash.slice(1)).get("gid")??u.searchParams.get("gid")))throw Error("Invalid link");
+    wbLoadedKey=null;wbRender();
+  }catch{$("workbookState").textContent="That isn’t a Google Sheets workbook link. Try the full docs.google.com link.";}
+});
+$("wbRemember").addEventListener("click",()=>{
+  try{localStorage.setItem(wbKey,JSON.stringify({id:wbId,gid:wbGid}));$("wbRemember").hidden=true;}
+  catch{$("workbookState").textContent="This browser did not allow saving. The workbook is connected for this visit.";}
+});
+$("wbForget").addEventListener("click",()=>{
+  try{localStorage.removeItem(wbKey);}catch{}
+  wbId=null;wbRender();$("wbConnect").focus();
+});
+$("wbPreview").addEventListener("click",()=>{
+  if(!$("wbFrame").hidden){wbClosePreview();return;}
+  if(!wbId)return;
+  $("wbFrame").src="https://docs.google.com/spreadsheets/d/"+wbId+"/preview?gid="+wbGid;
+  $("wbFrame").hidden=false;
+  $("wbPreview").textContent="Hide workbook preview";$("wbPreview").setAttribute("aria-expanded","true");
+});
 window.addEventListener("hashchange",renderAll);
 renderAll();
 refreshData();
