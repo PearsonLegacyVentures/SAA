@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club 1600 — SAA Expense Dashboard</title>
+<style>
+:root{--navy:#004165;--maroon:#772432;--bg:#f6f7f9;--card:#fff;--ink:#101828;--muted:#667085;--line:#e6e9ee;--green:#067647;--greenbg:#ecfdf3;--red:#b42318;--redbg:#fef3f2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(115deg,var(--navy),#082f49 62%,var(--maroon));color:#fff;padding:28px 28px 36px}.wrap{max-width:1280px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.78;font-weight:800}h1{margin:6px 0 8px;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}.sub{margin:0;opacity:.82}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.toolbar button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;padding:9px 13px;border-radius:10px;font-weight:750;cursor:pointer}
+main{max-width:1280px;margin:-18px auto 48px;padding:0 20px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(16,24,40,.05)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpi{padding:18px}.label{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.value{font-size:28px;font-weight:850;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
+.charts-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.chart-card{padding:22px;min-height:300px}
+.chart-card h2{margin:0 0 4px;font-size:18px}
+.chart-list{margin-top:18px}
+.chart-item{display:grid;grid-template-columns:minmax(145px,220px) 1fr 100px;gap:12px;align-items:center;margin:13px 0}
+.chart-label{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-track{height:12px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.chart-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy),#0e7490)}
+.chart-fill.alt{background:linear-gradient(90deg,var(--maroon),#a63b50)}
+.donut-layout{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;margin-top:24px}
+.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;position:relative}
+.donut:after{content:"";position:absolute;width:108px;height:108px;border-radius:50%;background:#fff}
+.donut-center{position:relative;z-index:2;text-align:center;font-weight:850;font-size:24px}
+.donut-center small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.legend-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.legend-row:last-child{border-bottom:0}
+.legend-key{display:flex;align-items:center;gap:8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.legend-dot.maroon{background:var(--maroon)}
+.chart-foot{margin-top:12px;color:var(--muted);font-size:11px}
+.forecast-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+.forecast-card{padding:22px}
+.forecast-card h2{margin:0 0 4px;font-size:18px}
+.forecast-summary{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd}
+.forecast-summary .big{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.forecast-summary small{display:block;margin-top:4px}
+.forecast-pill{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eef6f9;color:var(--navy);font-size:11px;font-weight:850}
+.forecast-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.45}
+.receivable-strip{margin-top:16px;padding:22px}
+.receivable-copy{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.receivable-copy h2{margin:4px 0 5px;font-size:20px}
+.receivable-copy p{margin:0;color:var(--muted);font-size:13px;max-width:720px}
+.eyebrow-dark{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);font-weight:850}
+.receivable-total{text-align:right;min-width:170px}
+.receivable-total span{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.receivable-total strong{display:block;font-size:28px;letter-spacing:-.03em;margin-top:2px}
+.receivable-months{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.receivable-month{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd}
+.receivable-month div strong{display:block;font-size:13px}
+.receivable-month small{display:block;margin-top:3px;line-height:1.25}
+.receivable-month>strong{white-space:nowrap;font-size:16px}.section{padding:20px}.section h2{margin:0 0 4px;font-size:18px}.note{margin:0 0 18px;color:var(--muted);font-size:13px}
+.month-row{display:grid;grid-template-columns:90px 1fr 110px;gap:12px;align-items:center;margin:11px 0}.bar{height:12px;background:#eef1f4;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--navy),#0e7490)}
+.money{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.cat-row{display:grid;grid-template-columns:1fr 120px;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.cat-row:last-child{border-bottom:0}
+.badge{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800}.settled{background:var(--greenbg);color:var(--green)}.ar{background:var(--redbg);color:var(--red)}
+.arbox{border-left:4px solid var(--maroon);padding:14px 16px;background:#fff7f8;border-radius:12px}.ar-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #f0d8dd}.ar-row:last-child{border-bottom:0}
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin:18px 0 12px}input,select{width:100%;border:1px solid #d0d5dd;background:#fff;border-radius:10px;padding:10px 12px;font:inherit}
+.table-card{margin-top:16px;overflow:hidden}.table-head{padding:18px 18px 0}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1050px}
+th{background:#f8fafc;color:#475467;font-size:11px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}td.amount{text-align:right;font-weight:800}.status-btn{border:0;background:transparent;padding:0;cursor:pointer}
+small{color:var(--muted)}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.charts-grid,.forecast-grid,.receivable-months{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.donut-layout{grid-template-columns:1fr;justify-items:center;width:100%}.receivable-copy{display:block}.receivable-total{text-align:left;margin-top:14px}}@media(max-width:560px){main{padding:0 12px}.filters{grid-template-columns:1fr}}
+@media print{.forecast-grid{break-inside:avoid}.charts-grid{break-inside:avoid}header{background:#fff;color:#000;border-bottom:2px solid #111}.toolbar,.filters{display:none!important}.status-btn{display:inline!important}body{background:#fff}.card{box-shadow:none}main{margin:0 auto}.table-scroll{overflow:visible}table{min-width:0}}
+.view-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.view-nav a{display:inline-block;padding:10px 15px;border:1px solid #c8d4df;border-radius:9px;color:#004165;background:#fff;font-weight:750;text-decoration:none}
+.view-nav a[aria-current=page]{background:#004165;border-color:#004165;color:#fff}
+.view-nav a:focus-visible{outline:3px solid #772432;outline-offset:3px}
+[hidden]{display:none!important}
+#q2Breakdown{margin-bottom:16px}.view-intro{margin:0 0 14px;padding:16px 20px}.view-intro h2{margin:0 0 5px}
+@media print{.view-nav{display:none}}
+.badge.unverified{background:#fff3d6;color:#704400}
+.workbook-card{margin:0 0 16px;padding:18px 20px}.workbook-card h2{margin:0 0 5px}.workbook-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.workbook-actions a,.workbook-actions button{background:#fff;border:1px solid #91a6b6;border-radius:8px;color:#004165;padding:9px 12px;text-decoration:none;font:inherit;font-weight:750;cursor:pointer}.workbook-actions a:focus-visible,.workbook-actions button:focus-visible{outline:3px solid #772432;outline-offset:2px}.workbook-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}.workbook-metrics div{background:#f1f6fa;border:1px solid #dce6ed;border-radius:8px;padding:8px 11px}.workbook-metrics strong{display:block;color:#004165;font-size:1.13rem}.workbook-card iframe{width:100%;height:clamp(430px,72vh,920px);border:1px solid #dce6ed;border-radius:8px}@media print{.workbook-card{display:none!important}}
+</style>
+<link rel="stylesheet" href="./hub.css"></head>
+<body><a class="hub-skip" href="#main">Skip to expenses</a><div class="hub-bar"><div class="hub-inner"><a class="hub-brand" href="./" aria-label="Club 1600 SAA home"><b>CLUB <span>1600</span></b><small>SERGEANT-AT-ARMS</small></a><nav class="hub-nav" aria-label="SAA sections"><a href="./">Track Record</a><a href="./expenses.html#saa-expenses" id="saaTab" aria-current="page">Expenses</a><a href="./expenses.html#q2-social" id="q2Tab">Q2 Social</a></nav></div></div>
+<header><div class="wrap">
+<div class="eyebrow">First Bahamas Branch • Toastmasters Club 1600</div>
+<h1 id="dashboardTitle">SAA Expenses</h1>
+<p class="sub" id="dashboardSubtitle">Meeting and programme spending, reimbursements and receipts.</p>
+<div class="toolbar"><button onclick="window.print()">Print / Save PDF</button><button onclick="exportCSV()">Export filtered CSV</button><button onclick="refreshData()">Refresh data</button></div>
+</div></header>
+
+<main id="main">
+
+<section class="card view-intro" id="q2Intro" hidden aria-labelledby="q2Heading">
+<h2 id="q2Heading">Q2 Social · Winter in Paradise</h2>
+<p class="note">Only event purchases recorded in the SAA Master Ledger. Supplier invoices, quotes, refundable deposits and in-kind donations are not counted here unless recorded as expenses in that ledger.</p>
+</section>
+<section class="card workbook-card" id="q2Workbook" hidden aria-labelledby="workbookHeading">
+<h2 id="workbookHeading">Q2 Social workbook</h2>
+<p class="note" id="workbookState" role="status">Connect the existing Google Sheet to see its live totals and open the full workbook.</p>
+<div class="workbook-metrics" id="workbookMetrics" hidden>
+<div>Total donations<strong id="wbTotal">—</strong></div><div>Alcohol donations<strong id="wbAlcohol">—</strong></div><div>In-kind value<strong id="wbInKind">—</strong></div><div>Cash logged<strong id="wbCash">—</strong></div>
+</div>
+<div class="workbook-actions">
+<button type="button" id="wbConnect">Connect workbook</button>
+<a id="wbOpen" target="_blank" rel="noopener noreferrer" hidden>Open in Google Sheets</a>
+<button type="button" id="wbPreview" aria-controls="wbFrame" aria-expanded="false" hidden>View workbook here</button>
+<button type="button" id="wbRemember" hidden>Remember on this browser</button>
+<button type="button" id="wbForget" hidden>Disconnect</button>
+</div>
+<iframe id="wbFrame" title="Read-only Q2 Social workbook preview" hidden loading="lazy" referrerpolicy="no-referrer"></iframe>
+</section>
+<p id="syncStatus" role="status" style="padding:12px;background:white;border-radius:10px;font-size:13px">Loading Google Sheets data snapshot…</p>
+<section class="kpis">
+<div class="card kpi"><div class="label">Total Recorded Spend</div><div class="value" id="kTotal">—</div><small>All receipts and paid invoices logged</small></div>
+<div class="card kpi"><div class="label">Settled</div><div class="value" id="kSettled">—</div><small id="settledPct">—</small></div>
+<div class="card kpi"><div class="label">Accounts Receivable</div><div class="value" id="kAR">—</div><small>Currently owed back to SAA</small></div>
+<div class="card kpi"><div class="label">Transactions</div><div class="value" id="kCount">—</div><small>Unique purchases only</small></div>
+</section>
+
+<section class="charts-grid" id="operatingCharts">
+  <div class="card chart-card">
+    <h2>Where the money went</h2>
+    <p class="note">Spend by programme and activity. This is the main operating view.</p>
+    <div id="activityChart" class="chart-list"></div>
+  </div>
+  <div class="card chart-card">
+    <h2>Monthly trend</h2>
+    <p class="note">Reporting-month expenditure from the master ledger.</p>
+    <div id="monthChart" class="chart-list"></div>
+  </div>
+  <div class="card chart-card">
+    <h2>Expense mix</h2>
+    <p class="note">Top spending categories across all recorded transactions.</p>
+    <div id="categoryChart" class="chart-list"></div>
+  </div>
+  <div class="card chart-card">
+    <h2>Reimbursement status</h2>
+    <p class="note">How much has been settled versus what remains outstanding.</p>
+    <div class="donut-layout">
+      <div id="statusDonut" class="donut"><div class="donut-center" id="statusPct">—</div></div>
+      <div id="statusLegend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="forecast-grid" id="operatingForecast">
+  <div class="card forecast-card">
+    <div class="forecast-pill">NEXT-MONTH OUTLOOK</div>
+    <h2 style="margin-top:10px"><span id="forecastMonth">Next month</span> recurring cost forecast</h2>
+    <p class="note">Projected normal Meeting + Lab operating spend, excluding special events and one-off programmes.</p>
+    <div class="forecast-summary">
+      <div>
+        <div class="big"><span id="forecastValue">—</span></div>
+        <small>Baseline forecast</small>
+      </div>
+      <div style="text-align:right">
+        <strong><span id="forecastBuffer">—</span></strong>
+        <small>With 10% planning buffer</small>
+      </div>
+    </div>
+    <div id="forecastTrendChart" class="chart-list"></div>
+    <div class="forecast-note"><span id="forecastMethod">Mean of the last two completed reporting months with records; special events excluded.</span></div>
+  </div>
+
+  <div class="card forecast-card">
+    <div class="forecast-pill">PLANNING MIX</div>
+    <h2 style="margin-top:10px">Anticipated recurring cost mix</h2>
+    <p class="note">Projected categories based on the same historical recurring expense baseline.</p>
+    <div id="forecastMixChart" class="chart-list"></div>
+    <div class="forecast-note">Category forecast uses the same reporting months as the recurring forecast.</div>
+  </div>
+</section>
+
+<section class="card receivable-strip">
+  <div class="receivable-copy">
+    <div>
+      <div class="eyebrow-dark">Outstanding reimbursement detail</div>
+      <h2>What is currently owed</h2>
+      <p>Outstanding balances by reporting month, based on reimbursement status in the Master Ledger.</p>
+    </div>
+    <div class="receivable-total">
+      <span>Outstanding</span>
+      <strong id="arTotal">—</strong>
+    </div>
+  </div>
+  <div class="receivable-months" id="receivableMonths"></div></section>
+
+<section class="charts-grid" id="operatingLiquor"><div class="card chart-card"><h2>Liquor and wine by activity</h2><p class="note">Identified alcohol costs, excluding mixers and unitemized bar costs.</p><div id="liquorChart" class="chart-list"></div><p id="unitemizedNote" class="note"></p></div></section>
+<section class="card chart-card" id="q2Breakdown" hidden aria-labelledby="q2SpendHeading"><h2 id="q2SpendHeading">Q2 Social spending by category</h2><p class="note">Recorded event purchases only.</p><div id="q2Chart" class="chart-list"></div></section>
+<section class="card table-card">
+<div class="table-head"><h2 id="ledgerHeading" style="margin:0">SAA expense ledger</h2><p class="note">Search and filter. Reimbursement status is controlled by the Google Sheet. <strong id="ledgerCount"></strong></p>
+<div class="filters"><input id="q" aria-label="Search expenses" placeholder="Search vendor or description…" oninput="renderTable()"><select id="month" aria-label="Reporting month" onchange="renderTable()"><option value="">All months</option></select><select id="project" aria-label="Activity" onchange="renderTable()"><option value="">All activities</option></select><select id="cat" aria-label="Expense category" onchange="renderTable()"><option value="">All categories</option></select><select id="status" aria-label="Reimbursement status" onchange="renderTable()"><option value="">All statuses</option><option>Settled</option><option>Receivable</option><option>Unverified</option></select></div></div>
+<div class="table-scroll"><table><thead><tr><th>Purchase date / reporting month</th><th>Vendor</th><th>Description</th><th>Category</th><th>Project</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead><tbody id="ledger"></tbody><tfoot><tr><td colspan="6" style="text-align:right;font-weight:850">Filtered total</td><td id="ledgerTotal" class="amount" style="font-size:15px">—</td></tr></tfoot></table></div>
+</section>
+</main>
+
+<script>
+
+let ledger=[], data=[], lastSynced=null, loadError=null;
+let currentView=null;
+const isQ2Row=row=>String(row.project??"").trim().toLowerCase()==="q2 social";
+const getView=()=>location.hash.split("?")[0].toLowerCase()==="#q2-social"?"q2":"saa";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const money=n=>"B$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum=(rows,k="amount")=>rows.reduce((a,x)=>a+Math.round(Number(x[k]||0)*100),0)/100;
+const monthKey=m=>{const d=new Date("1 "+m);return Number.isNaN(+d)?0:+d};
+const monthList=()=>[...new Set(data.map(x=>x.month))].sort((a,b)=>monthKey(a)-monthKey(b));
+function grouped(rows,key,amount="amount"){const o=new Map();rows.forEach(x=>o.set(x[key],(o.get(x[key])||0)+Math.round(Number(x[amount]||0)*100)));return [...o].map(([k,v])=>[k,v/100]);}
+function allocated(rows){return rows.flatMap(x=>x.opmShare>0&&["OPM Meeting","Q1 Social"].includes(x.project)?[{...x,project:"OPM Meeting",amount:x.opmShare,liquor:x.opmShare},{...x,project:"Q1 Social",amount:Math.round((x.amount-x.opmShare)*100)/100,liquor:Math.round((x.liquor-x.opmShare)*100)/100}]:[x]);}
+function renderBarChart(id,entries,alt=false){const el=$(id);const max=Math.max(0,...entries.map(x=>x[1]));el.innerHTML=entries.length?entries.map(([k,v])=>'<div class="chart-item"><div class="chart-label" title="'+esc(k)+'">'+esc(k)+'</div><div class="chart-track"><div class="chart-fill '+(alt?'alt':'')+'" style="width:'+(max?Math.max(0,v/max*100):0).toFixed(1)+'%"></div></div><div class="money">'+money(v)+'</div></div>').join(""):'<p class="note">No expenses recorded.</p>';}
+function renderKPIs(){const total=sum(data),settled=sum(data.filter(x=>x.status==="Settled")),ar=sum(data.filter(x=>x.status==="Receivable")),unverified=sum(data.filter(x=>x.status==="Unverified"));$("kTotal").textContent=money(total);$("kSettled").textContent=money(settled);$("kAR").textContent=money(ar);$("kCount").textContent=data.length;$("settledPct").textContent=(total?settled/total*100:0).toFixed(1)+"% of spend settled";$("arTotal").textContent=money(ar);$("receivableMonths").innerHTML=ar?grouped(data.filter(x=>x.status==="Receivable"),"month").map(([m,v])=>'<div class="receivable-month"><div><strong>'+esc(m)+'</strong><small>Outstanding reimbursement</small></div><strong>'+money(v)+'</strong></div>').join(""):'<p class="note">No confirmed reimbursements are outstanding.</p>';if(unverified)$("receivableMonths").innerHTML+='<p class="note">'+money(unverified)+' in purchases with unverified reimbursement, not counted as receivable.</p>';
+const pct=total?settled/total*100:0, known=total?(settled+ar)/total*100:0;$("statusDonut").style.background=total?"conic-gradient(var(--navy) 0 "+pct+"%, var(--maroon) "+pct+"% "+known+"%, #b27618 "+known+"% 100%)":"#e6e9ee";$("statusPct").innerHTML=pct.toFixed(1)+"%<small>settled</small>";$("statusLegend").innerHTML='<div class="legend-row"><strong>Settled</strong><div class="money">'+money(settled)+'</div></div><div class="legend-row"><strong>Receivable</strong><div class="money">'+money(ar)+'</div></div>'+(unverified?'<div class="legend-row"><strong>Unverified</strong><div class="money">'+money(unverified)+'</div></div>':'');}
+function renderVisualCharts(){const a=allocated(data);renderBarChart("activityChart",grouped(a,"project").sort((x,y)=>y[1]-x[1]));const m=new Map(grouped(data,"month"));renderBarChart("monthChart",monthList().map(k=>[k,m.get(k)]),true);renderBarChart("categoryChart",grouped(data,"category").sort((x,y)=>y[1]-x[1]));renderBarChart("liquorChart",grouped(a,"project","liquor").filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]));$("unitemizedNote").textContent=money(sum(data,"unitemized"))+" in unitemized bar purchases excluded from liquor totals.";renderBarChart("q2Chart",grouped(data,"category").sort((x,y)=>y[1]-x[1]));}
+function renderForecastCharts(){const now=new Date();const current=new Date(now.getFullYear(),now.getMonth(),1);const complete=monthList().filter(m=>monthKey(m)<+current).slice(-2);const r=allocated(data).filter(x=>["Regular Meetings","Meeting","Meeting + Lab","Lab"].includes(x.project)&&complete.includes(x.month));const n=complete.length;const baseline=n?sum(r)/n:0;const next=complete.length?new Date(monthKey(complete[complete.length-1])):current;if(complete.length)next.setMonth(next.getMonth()+1);const name=next.toLocaleDateString("en-US",{month:"long",year:"numeric"});$("forecastMonth").textContent=name;$("forecastValue").textContent=money(baseline);$("forecastBuffer").textContent=money(baseline*1.1);$("forecastMethod").textContent=n?"Average recurring Meeting and Lab expenses across "+complete.join(" and ")+". Special events excluded.":"Insufficient completed months.";renderBarChart("forecastTrendChart",complete.map(m=>[m+" actual",sum(r.filter(x=>x.month===m))]).concat([[name+" forecast",baseline]]),true);renderBarChart("forecastMixChart",grouped(r,"category").map(([k,v])=>[k,n?v/n:0]).sort((a,b)=>b[1]-a[1]));}
+function filtered(){const q=$("q").value.toLowerCase().trim(),m=$("month").value,p=$("project").value,c=$("cat").value,s=$("status").value;const rows=p?allocated(data).filter(x=>x.project===p):data;return rows.filter(x=>(!q||[x.vendor,x.description,x.useCase,x.id].join(" ").toLowerCase().includes(q))&&(!m||x.month===m)&&(!c||x.category===c)&&(!s||x.status===s)).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")||monthKey(a.month)-monthKey(b.month));}
+function renderTable(){const rows=filtered();$("ledgerCount").textContent=rows.length+" records shown.";$("ledgerTotal").textContent=money(sum(rows));$("ledger").innerHTML=rows.map(x=>'<tr><td>'+esc(x.date||"Date unverified")+'<br><small>'+esc(x.month)+'</small></td><td><strong>'+esc(x.vendor)+'</strong><br><small>'+esc(x.id)+'</small></td><td>'+esc(x.description)+'<br><small>'+esc(x.useCase)+'</small></td><td>'+esc(x.category)+'</td><td>'+esc(x.project)+(x.opmShare>0&&!$("project").value?'<br><small>Shared: OPM '+money(x.opmShare)+' / Q1 Social '+money(x.amount-x.opmShare)+'</small>':'')+'</td><td><span class="badge '+(x.status==="Settled"?"settled":x.status==="Receivable"?"ar":"unverified")+'">'+esc(x.status)+'</span></td><td class="amount">'+money(x.amount)+'</td></tr>').join("");}
+function setup(){for(const [id,opts,label] of [["month",monthList(),"All months"],["project",[...new Set(allocated(data).map(x=>x.project))].sort(),"All activities"],["cat",[...new Set(data.map(x=>x.category))].sort(),"All categories"]]){const e=$(id),previous=e.value;e.innerHTML='<option value="">'+label+'</option>'+opts.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");if(opts.includes(previous))e.value=previous;}}
+function exportCSV(){const cols=["id","date","month","vendor","description","useCase","project","category","amount","liquor","opmShare","status"];const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';const csv=[cols.join(","),...filtered().map(x=>cols.map(k=>quote(x[k])).join(","))].join("\n");const b=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=currentView==="q2"?"Club1600_Q2_Social_Expenses.csv":"Club1600_SAA_Expenses.csv";a.click();URL.revokeObjectURL(a.href);}
+function renderAll(){
+  const view=getView(), q2=view==="q2";
+  if(view!==currentView) for(const id of ["q","month","project","cat","status"]) $(id).value="";
+  currentView=view;
+  data=ledger.filter(row=>isQ2Row(row)===q2);
+  for(const id of ["operatingCharts","operatingForecast","operatingLiquor","project"]) $(id).hidden=q2;
+  for(const id of ["q2Intro","q2Breakdown","q2Workbook"]) $(id).hidden=!q2;
+  for(const [id,active] of [["q2Tab",q2],["saaTab",!q2]]){
+    if(active) $(id).setAttribute("aria-current","page");
+    else $(id).removeAttribute("aria-current");
+  }
+  $("dashboardTitle").textContent=q2?"Q2 Social":"SAA Expenses";
+  $("dashboardSubtitle").textContent=q2?"Winter in Paradise: event receipts and the linked workbook.":"Meeting and programme spending, reimbursements and receipts.";
+  $("ledgerHeading").textContent=q2?"Q2 Social expense ledger":"SAA expense ledger";
+  document.title=(q2?"Q2 Social":"SAA Expense Dashboard")+" · Club 1600";
+  if(q2)wbActivate();else wbClosePreview();
+  setup();
+  if(lastSynced===null&&!ledger.length){renderSync();return;}
+  renderKPIs();renderVisualCharts();if(!q2)renderForecastCharts();renderTable();renderSync();
+}
+function renderSync(){
+  $("syncStatus").textContent=loadError
+    ?"Could not load the Google Sheets snapshot. "+(ledger.length?"Showing previously loaded data.":"No figures shown.")
+    :lastSynced===null?"Loading Google Sheets data snapshot…"
+    :"Google Sheets Master Ledger snapshot · Synced "+lastSynced+" · "+data.length+" receipts in this view. This dashboard is read-only.";
+}
+async function refreshData(){
+  $("syncStatus").textContent="Loading the Google Sheets snapshot…";
+  try{
+    const r=await fetch("./data/expenses.json",{cache:"no-store"});
+    if(!r.ok)throw Error("HTTP "+r.status);
+    const payload=await r.json(),t=payload.transactions;
+    if(!Array.isArray(t)||!t.length||new Set(t.map(x=>x.id)).size!==t.length||t.some(x=>!x.id||!x.month||!x.vendor||!Number.isFinite(x.amount)||!["Settled","Receivable","Unverified"].includes(x.status)||x.opmShare<0||x.opmShare>x.amount||x.opmShare>x.liquor))throw Error("Invalid ledger data");
+    ledger=t; lastSynced=String(payload.syncedAt||"unknown");loadError=null;
+  }catch(e){loadError=e;}
+  renderAll();
+}
+const wbKey="saa.q2.sheet.v1";
+const wbIdPattern=/^[a-zA-Z0-9_-]{20,120}$/;
+let wbId=null, wbGid="0", wbLoadedKey=null, wbVersion=0;
+const wbValidGid=g=>/^\d{1,12}$/.test(g??"")?g:"0";
+function wbRemembered(){try{return JSON.parse(localStorage.getItem(wbKey)||"null");}catch{return null;}}
+function wbSet(id,gid){
+  if(!wbIdPattern.test(id??""))return false;
+  wbId=id;wbGid=wbValidGid(gid);return true;
+}
+function wbActivate(){
+  const [route,params]=location.hash.split("?");
+  if(route.toLowerCase()!=="#q2-social")return;
+  const fromLink=new URLSearchParams(params);
+  if(fromLink.has("workbook")){
+    if(wbSet(fromLink.get("workbook"),fromLink.get("gid"))) wbLoadedKey=null;
+    history.replaceState(null,"",location.pathname+location.search+"#q2-social");
+  }else if(!wbId){
+    const saved=wbRemembered();if(saved)wbSet(saved.id,saved.gid);
+  }
+  wbRender();
+}
+function wbRender(){
+  for(const id of ["wbOpen","wbPreview","wbRemember","wbForget"]) $(id).hidden=!wbId;
+  $("wbConnect").hidden=!!wbId;
+  if(!wbId){
+    wbLoadedKey=null;wbVersion++;$("workbookState").textContent="Connect the existing Google Sheet to see its live totals and open the full workbook.";
+    $("workbookMetrics").hidden=true;$("wbOpen").removeAttribute("href");wbClosePreview();return;
+  }
+  const root="https://docs.google.com/spreadsheets/d/"+wbId;
+  const key=wbId+":"+wbGid;
+  $("wbOpen").href=root+"/edit#gid="+wbGid;
+  $("wbRemember").hidden=wbRemembered()?.id===wbId&&wbRemembered()?.gid===wbGid;
+  if(key===wbLoadedKey)return;
+  wbLoadedKey=key;wbClosePreview();wbLoad(root);
+}
+async function wbLoad(root){
+  const version=++wbVersion;
+  $("workbookMetrics").hidden=true;
+  $("workbookState").textContent="Loading live totals from Google Sheets…";
+  try{
+    const params=new URLSearchParams({gid:wbGid,range:"A6:L6",headers:"0",tqx:"out:json"});
+    const r=await fetch(root+"/gviz/tq?"+params,{credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"});
+    if(!r.ok)throw Error("Not available");
+    const s=await r.text(), first=s.indexOf("{"), last=s.lastIndexOf("}");
+    if(first<0||last<=first)throw Error("Invalid response");
+    const payload=JSON.parse(s.slice(first,last+1)), cells=payload.table?.rows?.[0]?.c;
+    const fields=[["wbTotal",0],["wbAlcohol",3],["wbInKind",8],["wbCash",11]];
+    if(payload.status!=="ok"||!cells||fields.some(([,n])=>!Number.isFinite(cells[n]?.v)))throw Error("Overview not readable");
+    if(version!==wbVersion)return;
+    for(const [id,n] of fields)$(id).textContent=money(cells[n].v);
+    $("workbookMetrics").hidden=false;
+    $("workbookState").textContent="Live overview from Google Sheets. Donation totals include pledges and are separate from SAA expenses.";
+  }catch{
+    if(version!==wbVersion)return;
+    wbLoadedKey=null;
+    $("workbookState").textContent="Live totals couldn’t load here. Open the original in Google Sheets to see the workbook.";
+  }
+}
+function wbClosePreview(){
+  $("wbFrame").hidden=true;$("wbFrame").removeAttribute("src");
+  $("wbPreview").textContent="View workbook here";$("wbPreview").setAttribute("aria-expanded","false");
+}
+$("wbConnect").addEventListener("click",()=>{
+  const input=window.prompt("Paste the Q2 Social Google Sheets link.");
+  if(!input)return;
+  try{
+    const u=new URL(input.trim()), match=/^\/spreadsheets\/d\/([a-zA-Z0-9_-]+)(?:\/|$)/.exec(u.pathname);
+    if(u.origin!=="https://docs.google.com"||!match||!wbSet(match[1],new URLSearchParams(u.hash.slice(1)).get("gid")??u.searchParams.get("gid")))throw Error("Invalid link");
+    wbLoadedKey=null;wbRender();
+  }catch{$("workbookState").textContent="That isn’t a Google Sheets workbook link. Try the full docs.google.com link.";}
+});
+$("wbRemember").addEventListener("click",()=>{
+  try{localStorage.setItem(wbKey,JSON.stringify({id:wbId,gid:wbGid}));$("wbRemember").hidden=true;}
+  catch{$("workbookState").textContent="This browser did not allow saving. The workbook is connected for this visit.";}
+});
+$("wbForget").addEventListener("click",()=>{
+  try{localStorage.removeItem(wbKey);}catch{}
+  wbId=null;wbRender();$("wbConnect").focus();
+});
+$("wbPreview").addEventListener("click",()=>{
+  if(!$("wbFrame").hidden){wbClosePreview();return;}
+  if(!wbId)return;
+  $("wbFrame").src="https://docs.google.com/spreadsheets/d/"+wbId+"/preview?gid="+wbGid;
+  $("wbFrame").hidden=false;
+  $("wbPreview").textContent="Hide workbook preview";$("wbPreview").setAttribute("aria-expanded","true");
+});
+window.addEventListener("hashchange",renderAll);
+renderAll();
+refreshData();
+
+</script>
+</body>
+</html>

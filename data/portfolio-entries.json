@@ -1,0 +1,728 @@
+[
+  {
+    "id": "2026-golf-sundays",
+    "date": "2026-10-20",
+    "title": "On a Sunday, We Golf!",
+    "category": "Member Fellowship",
+    "status": "active",
+    "role": "Created & launched",
+    "summary": "Introduced a recurring Sunday opportunity for members to learn golf, practice their swing and connect outside regular meetings.",
+    "impact": "Weekly meetup announced for Sundays, 3–5 PM, at the Blue Hills/Baillou Hills Sports Complex Golf Range. Attendance figures are not yet logged.",
+    "highlights": [
+      "Developed and refined a member-facing golf social flyer",
+      "Set the weekly Sunday 3–5 PM meetup",
+      "Wrote the introductory group invitation",
+      "Made beginner participation central to the message"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [
+      {
+        "label": "Bahamas Golf Federation location",
+        "url": "https://www.bahamasgolf.org/about-us/contact/"
+      }
+    ],
+    "credit": "Open invitation for Club 1600 members to participate and strengthen fellowship.",
+    "featured": false,
+    "collection": "Social & Fellowship"
+  },
+  {
+    "id": "2026-trudys-weekly",
+    "date": "2026-10-20",
+    "title": "Trudy's Thru Out Da Week",
+    "category": "Member Fellowship",
+    "status": "active",
+    "role": "Created & launched",
+    "summary": "Introduced a laid-back weekly member hangout, prioritizing Monday evenings at Trudy's Bar & Grill.",
+    "impact": "Members were invited to connect every Monday from 8 PM, with flexibility to meet at other times. Attendance and frequency will be updated as sessions take place.",
+    "highlights": [
+      "Developed a separate social flyer with venue photography",
+      "Established Mondays at 8 PM as the primary weekly meet-up",
+      "Promoted informal fellowship without a formal meeting agenda"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "A casual member-led opportunity to build relationships beyond Thursday meetings.",
+    "featured": false,
+    "collection": "Social & Fellowship"
+  },
+  {
+    "id": "2026-d47-conference-trip",
+    "date": "2026-10-13",
+    "title": "District 47 Conference Trip — Fort Lauderdale",
+    "category": "Events & Hospitality",
+    "status": "planning",
+    "role": "Created & promoted",
+    "summary": "Developed a travel and promotional concept for Club 1600 members attending the planned District 47 conference in Florida in April 2027. The proposed route is Nassau to Fort Lauderdale.",
+    "impact": "Proposed travel window: most members depart Nassau on Friday, with Thursday available for early travelers; return Sunday evening or Monday. Specific flight dates, tickets, accommodation, conference venue and attendance remain unconfirmed.",
+    "highlights": [
+      "Planned Nassau → Fort Lauderdale as the travel route",
+      "Friday departure for the main group; optional Thursday departure",
+      "Sunday evening or Monday return options",
+      "Created conference-trip promotional concepts to build member interest",
+      "April 2027 remains a tentative conference window pending official details"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "Travel logistics are planning options, not confirmed reservations or an official conference schedule.",
+    "featured": false,
+    "collection": "Digital Projects",
+    "type": "build"
+  },
+  {
+    "id": "2026-q2-social-planning",
+    "date": "2026-10-12",
+    "title": "Making the next social bigger",
+    "category": "Strategy & Planning",
+    "status": "planning",
+    "role": "Planning",
+    "summary": "Began early outreach for beverage contributions, pricing and possible entertainment elements for the Q2 social.",
+    "impact": "Planning-stage work only. Proposed additions, including a fire dancer, are under exploration rather than confirmed bookings.",
+    "highlights": [
+      "Initial conversations about drink donations",
+      "Exploring discounts and vendor prices",
+      "Researching additional entertainment options, including a fire dancer"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "Potential features are subject to venue, budget and executive decisions.",
+    "featured": false,
+    "collection": "Social & Fellowship"
+  },
+  {
+    "id": "2026-1600-degreez",
+    "date": "2026-10-03",
+    "title": "1600 Degreez — Q1 Social & Family Fun Day",
+    "category": "Member Fellowship",
+    "status": "completed",
+    "role": "Planned & promoted",
+    "summary": "Club 1600's Q1 Social & Family Fun Day, held October 3 at Bernard Hanna, DTM's beach property, brought members together outside the meeting room.",
+    "impact": "Photographs show members gathering at the beachfront, socializing, and enjoying the event's hospitality.",
+    "highlights": [
+      "Developed the Q1 Social concept and promotional campaign",
+      "Coordinated the schedule, member communications and preparations",
+      "Provided for music, games, food, drinks and fellowship",
+      "Preserved a photo record of the gathering"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/q1-social-members.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/q1-social-tent.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/q1-social-handshake.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/q1-social-evening.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/q1-social-grill.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/q1-social-bar.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/social-beach-conversation.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/social-beach-toast.webp"
+    ],
+    "links": [],
+    "credit": "Planned with club members, volunteers and support from Bernard Hanna, DTM. Event outcomes to be confirmed.",
+    "featured": true,
+    "collection": "Social & Fellowship",
+    "type": "event",
+    "chapterLabel": "Q1 SOCIAL",
+    "dateLabel": "Saturday, October 3, 2026",
+    "videos": [],
+    "imageCaptions": {
+      "q1-social-members.webp": "Group photograph at the Q1 Social",
+      "q1-social-tent.webp": "Conversation beneath the event tent",
+      "q1-social-handshake.webp": "A moment of fellowship during the Q1 social",
+      "q1-social-evening.webp": "Members gathered beneath the covered patio",
+      "q1-social-grill.webp": "The grill and meal preparations",
+      "q1-social-bar.webp": "Bar and refreshments",
+      "social-beach-conversation.webp": "Club members gathering on the beachfront",
+      "social-beach-toast.webp": "Conversations and fellowship beside the sea"
+    }
+  },
+  {
+    "id": "2026-opm-meeting-logistics",
+    "date": "2026-10-01",
+    "title": "A meeting beyond our usual walls",
+    "category": "Events & Hospitality",
+    "status": "completed",
+    "role": "Coordinated",
+    "summary": "Taking a Club 1600 meeting to the Office of the Prime Minister required a new room layout, directions, parking arrangements and reception support.",
+    "impact": "A dedicated before-and-after gallery will show the raw room and its meeting-ready transformation. The actual photos still need to be added.",
+    "highlights": [
+      "Coordinated messaging about the temporary meeting-location change",
+      "Clarified front and back guest entry routes",
+      "Prepared professional attire guidance and visitor directions",
+      "Produced a venue-change notice"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "Supported the executive and the Social & Reception Committee's meeting logistics.",
+    "featured": false,
+    "collection": "Meeting Operations",
+    "type": "transformation",
+    "chapterLabel": "A DIFFERENT ROOM",
+    "dateLabel": "Thursday, October 1, 2026",
+    "beforeAfter": {
+      "before": "",
+      "after": ""
+    },
+    "videos": []
+  },
+  {
+    "id": "2026-club1600-site",
+    "date": "2026-09-30",
+    "title": "Club1600.org — a digital home",
+    "category": "Brand & Digital",
+    "status": "active",
+    "role": "Initiated & developed",
+    "summary": "A new digital home for Club 1600, with leadership, historical material, events, resources and a better member experience.",
+    "impact": "Website pages and visual assets were created in the Club 1600 repository. This journal will capture screenshots, revisions and eventual outcomes.",
+    "highlights": [
+      "Homepage and leadership features",
+      "Photo gallery and resource sections",
+      "Community Impact content for the Neil Percentie initiative",
+      "Modern styling and mobile-conscious navigation"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/club1600.org/main/assets/exec-photo.webp"
+    ],
+    "links": [
+      {
+        "label": "Explore club1600.org",
+        "url": "https://club1600.org"
+      },
+      {
+        "label": "Website source",
+        "url": "https://github.com/PearsonLegacyVentures/club1600.org"
+      }
+    ],
+    "credit": "The wider club and executive team provided the people, mission and content represented.",
+    "featured": false,
+    "collection": "Digital Projects",
+    "type": "build",
+    "chapterLabel": "WEB DEVELOPMENT"
+  },
+  {
+    "id": "2026-evaluation-masterclass",
+    "date": "2026-09-24",
+    "title": "Evaluation Contest Masterclass",
+    "category": "Speaking & Training",
+    "status": "completed",
+    "role": "Created",
+    "summary": "Developed and refined a structured evaluation-contest training presentation for Cable Revolutionaries Toastmasters Club.",
+    "impact": "Completed a reorganized teaching deck and aligned speaker notes; delivery results and attendance can be added if confirmed.",
+    "highlights": [
+      "Organized evaluation methods into a natural learning sequence",
+      "Developed a white-background presentation with more dynamic visual hierarchy",
+      "Prepared speaker notes corresponding to the training slides"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/club1600.org/main/assets/speaking-in-room.webp"
+    ],
+    "links": [],
+    "credit": "Speaking and education work beyond Club 1600, included as part of the Toastmasters year.",
+    "featured": false,
+    "collection": "Learning & Development"
+  },
+  {
+    "id": "2026-meeting-attire-standard",
+    "date": "2026-09-17",
+    "title": "Setting the standard",
+    "category": "Brand & Digital",
+    "status": "completed",
+    "role": "Created & communicated",
+    "summary": "A visual guide to Club 1600's attire expectations — suit, tie, Toastmasters pin and preferred dress shoes — supported by group reminders.",
+    "impact": "A simple reference for suits, ties, Toastmasters pins and preferred dress shoes, reinforcing the club's professional presentation standards.",
+    "highlights": [
+      "Designed and refined the dress-code graphic",
+      "Prepared a concise WhatsApp reminder for members",
+      "Clarified the preferred meeting look"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "Created to support established Club 1600 meeting standards.",
+    "featured": false,
+    "collection": "Digital Projects",
+    "type": "build"
+  },
+  {
+    "id": "2026-saa-initiatives-roadmap",
+    "date": "2026-09-04",
+    "title": "The SAA initiatives roadmap",
+    "category": "Strategy & Planning",
+    "status": "active",
+    "role": "Developed",
+    "summary": "A multi-quarter roadmap for better member experience, fellowship, public-facing materials and meeting presentation standards.",
+    "impact": "A working roadmap for Q1–Q4; future concepts are not counted as completed initiatives until delivered.",
+    "highlights": [
+      "Social and fellowship programming",
+      "Guest chair-cover and step-and-repeat presentation improvements",
+      "Member-facing website and engagement tools",
+      "Future community and networking concepts"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "Ideas are subject to executive approval, feasibility and available support.",
+    "featured": false,
+    "collection": "Digital Projects",
+    "type": "build"
+  },
+  {
+    "id": "2026-neil-percentie-jamboree",
+    "date": "2026-08-29",
+    "title": "15th Annual Neil Percentie Back2School Jamboree",
+    "category": "Community Service",
+    "status": "completed",
+    "role": "Coordinated & supported",
+    "summary": "From preparation to distribution: the 15th Annual Neil Percentie Back2School Jamboree and the team behind it.",
+    "impact": "Event photographs capture supplies, youth activities, barbering, animal encounters and volunteer interactions.",
+    "highlights": [
+      "Worked on the package preparation crew with Charles Rose and Jonathan Smith",
+      "Assisted setup alongside Tyler Collie, Eddie Toote, Jonathan Smith and Dominic Strachan",
+      "Participated in breakdown/cleanup with fellow members",
+      "Coordinated in-kind logistical contributions including chairs, tables, tent and coolers",
+      "Supported a club-wide event sustained over 15 annual editions"
+    ],
+    "metrics": [
+      {
+        "label": "Student packages distributed",
+        "value": "200"
+      },
+      {
+        "label": "Teacher packages prepared",
+        "value": "50"
+      },
+      {
+        "label": "Estimated attendees",
+        "value": "150+"
+      },
+      {
+        "label": "Additional loose school items",
+        "value": "1,500+"
+      },
+      {
+        "label": "Books across inventory",
+        "value": "400"
+      },
+      {
+        "label": "Recorded event expenditure",
+        "value": "$4,076.87"
+      }
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-emcee.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-turtle.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-backpacks.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-basketball.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-elmo.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-barber.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-petting-birds.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-playtime.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/neil-volunteer.webp"
+    ],
+    "links": [
+      {
+        "label": "Club 1600 community impact",
+        "url": "https://club1600.org/impact.html"
+      },
+      {
+        "label": "Watch the event montage",
+        "url": "https://streamable.com/5b3e87"
+      }
+    ],
+    "credit": "A collective Club 1600 effort with members, Quintin Percentie, Percy's Island Game ($5,000 donation), community partners and volunteers.",
+    "featured": true,
+    "collection": "Community Impact",
+    "type": "event",
+    "chapterLabel": "COMMUNITY SERVICE",
+    "videos": [
+      {
+        "label": "Neil Percentie Back2School video montage",
+        "url": "https://api-f.streamable.com/api/v1/videos/5b3e87/mp4"
+      }
+    ],
+    "imageCaptions": {
+      "neil-emcee.webp": "Club volunteers engage young participants",
+      "neil-turtle.webp": "A petting-zoo moment with children",
+      "neil-backpacks.webp": "Backpacks prepared for distribution",
+      "neil-basketball.webp": "Children enjoy the basketball arcade",
+      "neil-elmo.webp": "A youngster greets the mascot",
+      "neil-barber.webp": "On-site barbering for back-to-school preparation",
+      "neil-petting-birds.webp": "Children interacting with animals",
+      "neil-playtime.webp": "Interactive activities at the jamboree",
+      "neil-volunteer.webp": "Engaging young attendees throughout the day"
+    }
+  },
+  {
+    "id": "2026-saa-expense-tracking",
+    "date": "2026-08-11",
+    "title": "SAA Expense & Receivables Tracker",
+    "category": "Club Operations",
+    "status": "active",
+    "role": "Organized",
+    "summary": "A tracking system for receipts, categorized SAA purchases and reimbursements, designed to simplify documentation and handovers.",
+    "impact": "The ongoing register supports cleaner reconciliation and future handovers. Final period totals should be verified from the finance tracker before publication.",
+    "highlights": [
+      "Categorized submitted receipts",
+      "Separated amounts paid from amounts receivable",
+      "Started a repeatable finance-tracking structure"
+    ],
+    "metrics": [],
+    "images": [],
+    "links": [],
+    "credit": "Financial figures are managed with the club's wider accountability and reporting process.",
+    "featured": false,
+    "collection": "Digital Projects",
+    "type": "build",
+    "videos": []
+  },
+  {
+    "id": "2026-operations-and-reception",
+    "date": "2026-08-06",
+    "title": "The room before the gavel",
+    "category": "Club Operations",
+    "status": "active",
+    "role": "Coordinated",
+    "summary": "The recurring work behind Thursday nights: room setup, presentation, welcoming members, hospitality, bar service and the atmosphere around the meeting.",
+    "impact": "The photo journal now contains actual meeting photography and a short hospitality video. Additional table layouts and setup transformations can be recorded as the year continues.",
+    "highlights": [
+      "Prepare the meeting room and stage",
+      "Support guest reception and meeting protocol",
+      "Document the hospitality programme and bar",
+      "Capture the meeting atmosphere",
+      "Dirty Diana cocktail demonstration"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/meeting-stage-executives.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/meeting-speaker.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/meeting-bar-toast.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/club1600.org/main/assets/meeting-room.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/club1600.org/main/assets/meeting-moments.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/bar-toast.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/bar-counter.webp"
+    ],
+    "links": [],
+    "credit": "The club's weekly meeting experience is delivered with fellow officers, committee members and volunteers.",
+    "featured": false,
+    "collection": "Meeting Operations",
+    "type": "operations",
+    "month": "2026-07",
+    "dateLabel": "Weekly meetings · July onward",
+    "chapterLabel": "WEEKLY OPERATIONS",
+    "videos": [
+      {
+        "url": "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/dirty-diana-cocktail-web.mp4",
+        "label": "Behind the bar: Making the Dirty Diana cocktail"
+      }
+    ],
+    "imageCaptions": {
+      "meeting-stage-executives.webp": "Club leadership and meeting setup",
+      "meeting-speaker.webp": "Speaking during a club meeting",
+      "meeting-bar-toast.webp": "The member bar and hospitality",
+      "bar-toast.webp": "A toast at the Club 1600 bar",
+      "bar-counter.webp": "Preparing refreshments for attendees"
+    }
+  },
+  {
+    "id": "2026-term-of-service",
+    "date": "2026-07-08",
+    "title": "A new year of service",
+    "category": "Club Operations",
+    "status": "completed",
+    "role": "Serving",
+    "summary": "Began the 2026–2027 term as Sergeant-at-Arms for the First Bahamas Branch of Toastmasters Club 1600.",
+    "impact": "Term responsibilities include meeting readiness, protocol, hospitality, member experience and support for the club's executive agenda. Ongoing delivery is tracked separately.",
+    "highlights": [
+      "Induction and introduction as Sergeant-at-Arms",
+      "Committed to serving both club members and the wider community",
+      "Supported meeting protocol, guest welcome and the operations agenda"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/club1600.org/main/assets/amar-cutout.webp"
+    ],
+    "links": [
+      {
+        "label": "Club 1600 website",
+        "url": "https://club1600.org"
+      }
+    ],
+    "credit": "Service under President Toastmaster Azano Major, alongside the 2026–2027 Executive Team.",
+    "featured": false,
+    "collection": "Milestones"
+  },
+  {
+    "id": "2026-member-fellowship",
+    "date": "",
+    "month": "undated",
+    "dateLabel": "Across the year · dates to add",
+    "category": "Member Fellowship",
+    "collection": "Social & Fellowship",
+    "type": "event",
+    "chapterLabel": "THE SOCIAL SIDE",
+    "title": "Beyond Thursdays — Food, Games & Fellowship",
+    "role": "Participated & supported",
+    "status": "active",
+    "featured": false,
+    "summary": "An evolving visual journal of informal meetups, food preparation, shared meals, backgammon and conversation with fellow members.",
+    "impact": "Photo documentation of informal evenings, shared meals, games and member interaction beyond regular meetings.",
+    "highlights": [
+      "Informal fellowship gatherings",
+      "Food and kitchen preparation",
+      "Backgammon and social activities",
+      "Group photography and shared conversations"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-group-photo.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-group-casual.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-living-room.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-backgammon.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-kitchen-prep.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-food-seasoning.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-cooking.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-oven-prep.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-food-oven.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/fellowship-served.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/trudys-selfie.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/trudys-group.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/trudys-food.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/trudys-conversations.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/lab-dinner.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/lab-dinner-spread.webp"
+    ],
+    "videos": [],
+    "links": [],
+    "credit": "Members who hosted, prepared food and made these informal gatherings possible",
+    "placeholderWord": "SOCIAL",
+    "imageCaptions": {
+      "fellowship-group-photo.webp": "Group photo from an informal club gathering",
+      "fellowship-group-casual.webp": "A casual gathering of members",
+      "fellowship-living-room.webp": "Relaxed conversations at a gathering",
+      "fellowship-backgammon.webp": "Backgammon and conversation",
+      "fellowship-kitchen-prep.webp": "Food preparation for a gathering",
+      "fellowship-food-seasoning.webp": "Seasoning the meal",
+      "fellowship-cooking.webp": "Preparing a meal together",
+      "fellowship-oven-prep.webp": "Checking the food in the oven",
+      "fellowship-food-oven.webp": "Shared meal cooking in the oven",
+      "fellowship-served.webp": "Food served for the group",
+      "trudys-selfie.webp": "Members gathered for an informal evening",
+      "trudys-group.webp": "Club members connecting away from formal meetings",
+      "trudys-food.webp": "Food and fellowship in an informal setting",
+      "trudys-conversations.webp": "Relaxed conversations beyond the meeting room",
+      "lab-dinner.webp": "A shared evening meal",
+      "lab-dinner-spread.webp": "Members gathered around the dining table"
+    }
+  },
+  {
+    "id": "2026-in-club-leadership-tour",
+    "date": "",
+    "month": "undated",
+    "dateLabel": "Date to add",
+    "collection": "Member Development",
+    "type": "event",
+    "chapterLabel": "CLUB LEADERSHIP",
+    "title": "In-Club Leadership Tour",
+    "summary": "A chapter reserved for the In-Club Leadership Tour — people, sessions and the lessons captured along the way.",
+    "impact": "Exact date, format, participating members and photographs are to be supplied before final claims are added.",
+    "role": "Supported",
+    "status": "completed",
+    "featured": false,
+    "highlights": [
+      "Photo record from the event",
+      "Leadership-development experience",
+      "Member and guest acknowledgements"
+    ],
+    "metrics": [],
+    "images": [],
+    "videos": [],
+    "links": [],
+    "credit": "Credit event leadership and contributors when details are available",
+    "placeholderWord": "LEAD"
+  },
+  {
+    "id": "2026-installation",
+    "date": "",
+    "dateLabel": "Opening of the term · exact date to add",
+    "month": "2026-07",
+    "collection": "Milestones",
+    "type": "event",
+    "chapterLabel": "THE OPENING CHAPTER",
+    "title": "Installation & a new chapter",
+    "summary": "The 2026–2027 executive installation and the start of a new year of service at First Bahamas Branch Toastmasters Club 1600.",
+    "impact": "Photographs document the induction and the beginning of the SAA term. Additional ceremony details and the exact date can be supplied later.",
+    "role": "Inducted as SAA",
+    "status": "completed",
+    "featured": true,
+    "highlights": [
+      "Executive installation and induction",
+      "Recognize the president, officers and members who supported the occasion",
+      "Add installation photos and candid moments"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/installation-gavel.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/installation-portrait.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/personal-portrait.webp"
+    ],
+    "videos": [],
+    "links": [],
+    "credit": "Club 1600 executive team and members",
+    "placeholderWord": "JULY",
+    "imageCaptions": {
+      "installation-gavel.webp": "2026–2027 executive installation and gavel ceremony",
+      "installation-portrait.webp": "Portrait from the start of the service year",
+      "personal-portrait.webp": "Club 1600 portrait"
+    }
+  },
+  {
+    "id": "2026-membership-roll-deck",
+    "date": "",
+    "month": "undated",
+    "dateLabel": "Build date to add",
+    "collection": "Digital Projects",
+    "type": "build",
+    "chapterLabel": "MEMBER EXPERIENCE",
+    "title": "Membership Roll-Call Deck",
+    "summary": "A member-facing deck project bringing Club 1600's people and membership experience into a more polished visual presentation.",
+    "impact": "Screenshots, verified project status and details of how the deck is used will be added. Personal photographs should be published only with appropriate permission.",
+    "role": "Developed",
+    "status": "active",
+    "featured": false,
+    "highlights": [
+      "Develop a consistent member presentation format",
+      "Document design/screenshots",
+      "Record any rollout or meeting use"
+    ],
+    "metrics": [],
+    "images": [],
+    "videos": [],
+    "links": [],
+    "credit": "The membership represented in the deck",
+    "placeholderWord": "1600"
+  },
+  {
+    "id": "2026-new-member-orientation",
+    "date": "",
+    "month": "undated",
+    "dateLabel": "Date to add",
+    "collection": "Member Development",
+    "type": "event",
+    "chapterLabel": "MEMBERSHIP",
+    "title": "New Members Orientation",
+    "summary": "A dedicated welcome and orientation experience for the next generation of Club 1600 members.",
+    "impact": "Photos, final event date, agenda, participants and what was delivered will be added from the event records.",
+    "role": "Supported",
+    "status": "completed",
+    "featured": false,
+    "highlights": [
+      "Welcome and first impression",
+      "Meeting culture, club expectations and belonging",
+      "Add orientation group photographs"
+    ],
+    "metrics": [],
+    "images": [],
+    "videos": [],
+    "links": [],
+    "credit": "A team-delivered member experience; list organizers and facilitators when confirmed",
+    "placeholderWord": "WELCOME"
+  },
+  {
+    "id": "2026-member-development-recognition",
+    "date": "",
+    "month": "undated",
+    "dateLabel": "Date to confirm",
+    "category": "Speaking & Training",
+    "collection": "Member Development",
+    "type": "event",
+    "chapterLabel": "MEMBER DEVELOPMENT",
+    "title": "Recognition & Development",
+    "role": "Participated",
+    "status": "completed",
+    "featured": false,
+    "summary": "A certificate presentation reflecting the recognition and encouragement that are part of Club 1600's development culture.",
+    "impact": "Photographic record of an appreciation certificate presentation. Exact award details and date await confirmation.",
+    "highlights": [
+      "Recognition of member contributions",
+      "Appreciation and development"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/club-member-recognition.webp"
+    ],
+    "videos": [],
+    "links": [],
+    "credit": "Participating members and the organisers of the recognition occasion",
+    "placeholderWord": "GROW",
+    "imageCaptions": {
+      "club-member-recognition.webp": "Certificate of appreciation presentation"
+    }
+  },
+  {
+    "id": "2026-lab-photo-journal",
+    "date": "",
+    "month": "undated",
+    "dateLabel": "Across the term",
+    "collection": "Labs",
+    "type": "overview",
+    "chapterLabel": "THE LAB DIARIES",
+    "title": "The monthly Lab Journal",
+    "summary": "A visual journal for speech labs, learning moments and the members putting their skills into practice.",
+    "impact": "A monthly structure is prepared. Each lab receives its own record once dates, topics and photographs are supplied.",
+    "role": "Documented",
+    "status": "active",
+    "featured": false,
+    "highlights": [
+      "Record the date, topic and speaker/facilitator",
+      "Add a gallery of members and activities for each month",
+      "Capture one takeaway from each lab"
+    ],
+    "metrics": [],
+    "images": [],
+    "videos": [],
+    "links": [],
+    "credit": "Dedicated to all facilitators and participating members",
+    "placeholderWord": "LAB"
+  },
+  {
+    "id": "2026-dya-youth-leadership",
+    "date": "",
+    "month": "2026-07",
+    "dateLabel": "Summer 2026 · exact date to add",
+    "category": "Community Service",
+    "collection": "Member Development",
+    "type": "event",
+    "chapterLabel": "YOUTH LEADERSHIP",
+    "title": "Youth Leadership Programme — Dynamic Youth in Action",
+    "role": "Speaker & facilitator",
+    "status": "completed",
+    "featured": true,
+    "summary": "Worked with Dynamic Youth in Action to introduce young people to entrepreneurship, recognizing their skills and presenting ideas with confidence.",
+    "impact": "The sessions encouraged participants to identify their abilities, turn a real problem into a possible business, and present a concise pitch. Exact programme dates and participant count can be added.",
+    "highlights": [
+      "Entrepreneurship through everyday skills",
+      "Identifying customers and the problem to solve",
+      "Structured three-minute group pitch exercises",
+      "Encouraging young speakers to communicate their ideas"
+    ],
+    "metrics": [],
+    "images": [
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/youth-leadership-group.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/youth-leadership-five.webp",
+      "https://raw.githubusercontent.com/PearsonLegacyVentures/portfolio-/main/assets/portfolio/youth-entrepreneurship-classroom.webp"
+    ],
+    "videos": [],
+    "links": [],
+    "credit": "Dynamic Youth in Action organisers, facilitators and young participants",
+    "placeholderWord": "YOUTH",
+    "imageCaptions": {
+      "youth-leadership-group.webp": "Dynamic Youth in Action group photo",
+      "youth-leadership-five.webp": "With members of Dynamic Youth in Action",
+      "youth-entrepreneurship-classroom.webp": "A youth participant during the entrepreneurship workshop"
+    }
+  }
+]
